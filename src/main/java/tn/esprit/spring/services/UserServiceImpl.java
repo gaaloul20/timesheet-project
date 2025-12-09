@@ -16,14 +16,17 @@ public class UserServiceImpl implements IUserService {
 	@Autowired
 	UserRepository userRepository;
 
-
-
 	private static final Logger l = LogManager.getLogger(UserServiceImpl.class);
 
 	@Override
 	public List<User> retrieveAllUsers() { 
 
-		return null;
+		try {
+			return userRepository.findAll();
+		} catch (Exception e) {
+			l.error("Error retrieving all users", e);
+			throw e;
+		}
 	}
 
 
